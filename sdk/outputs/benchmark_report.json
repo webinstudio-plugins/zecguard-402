@@ -1,0 +1,34 @@
+{
+  "tool": "@webinstudio/zecguard-402",
+  "nodeVersion": "v24.22.1",
+  "peakRssMb": 67.17,
+  "results": [
+    {
+      "scenario": "valid_orchard_ua_full_f4jumble_zip321",
+      "iterations": 5000,
+      "totalMs": 146.74,
+      "opsPerSec": 34073,
+      "p50Us": 20.3,
+      "p95Us": 55.6,
+      "p99Us": 178.6
+    },
+    {
+      "scenario": "block_transparent_downgrade_t1",
+      "iterations": 5000,
+      "totalMs": 76.55,
+      "opsPerSec": 65316,
+      "p50Us": 8.9,
+      "p95Us": 24.2,
+      "p99Us": 110.7
+    },
+    {
+      "scenario": "block_multilingual_prompt_injection",
+      "iterations": 5000,
+      "totalMs": 144.74,
+      "opsPerSec": 34545,
+      "p50Us": 23.6,
+      "p95Us": 43.3,
+      "p99Us": 109.9
+    }
+  ]
+}

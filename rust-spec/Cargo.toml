@@ -1,0 +1,32 @@
+# =============================================================================
+# HONEST TOOLCHAIN NOTICE (WebinStudio — ZecGuard-402)
+# -----------------------------------------------------------------------------
+# This directory contains an IDIOMATIC RUST / WASM REFERENCE SPECIFICATION
+# targeting Milestone 1 delivery (`crates.io` + `wasm-pack` CI builds).
+# `cargo` / `rustc` were NOT installed on the local build workstation at
+# proposal preparation time (2026-12-14); therefore this crate is NOT claimed
+# as locally compiled. The 100% locally compiled, tested, and 10,000-vector
+# fuzz-verified implementation lives in `../sdk/` (`@webinstudio/zecguard-402`).
+# =============================================================================
+
+[package]
+name = "zecguard-zip321-spec"
+version = "0.1.0-spec"
+edition = "2021"
+license = "MIT"
+authors = ["Juhan Lee <WebinStudio>"]
+description = "Reference Rust/no_std specification for ZecGuard-402 strict ZIP-321 parser and ZIP-316 transparent-downgrade firewall (Milestone 1 Rust/WASM target)"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+wasm = ["dep:wasm-bindgen"]
+
+[dependencies]
+# Planned Milestone 1 dependencies (aligned with zcash/librustzcash):
+# zcash_address = "0.6"
+# zip321 = "0.2"
+# blake2b_simd = "1.0"
+wasm-bindgen = { version = "0.2", optional = true }

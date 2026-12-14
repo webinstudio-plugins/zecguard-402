@@ -1,0 +1,156 @@
+{
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "pdfPath": "C:\\Users\\user\\Desktop\\work\\\uc218\uc775\uc2e4\ud589_202612\\zcash-zcg-grants-35k\\release\\WebinStudio_ZecGuard402_ZCG_Grant_Deck.pdf",
+  "pdfSizeBytes": 818019,
+  "pdfSizeKb": 798.85,
+  "pageCount": 8,
+  "expectedPages": 8,
+  "overflowCount": 0,
+  "status": "PASS",
+  "slides": [
+    {
+      "slide": 1,
+      "widthPt": 960.0,
+      "heightPt": 540.0,
+      "aspectRatio": 1.7778,
+      "pngPath": "C:\\Users\\user\\Desktop\\work\\\uc218\uc775\uc2e4\ud589_202612\\zcash-zcg-grants-35k\\deck\\previews\\slide_1.png",
+      "pngPx": [
+        1800,
+        1013
+      ],
+      "textBboxBoundsPt": [
+        39.0,
+        29.98,
+        921.0,
+        514.41
+      ],
+      "clippedOverflow": false
+    },
+    {
+      "slide": 2,
+      "widthPt": 960.0,
+      "heightPt": 540.0,
+      "aspectRatio": 1.7778,
+      "pngPath": "C:\\Users\\user\\Desktop\\work\\\uc218\uc775\uc2e4\ud589_202612\\zcash-zcg-grants-35k\\deck\\previews\\slide_2.png",
+      "pngPx": [
+        1800,
+        1013
+      ],
+      "textBboxBoundsPt": [
+        39.0,
+        29.98,
+        920.99,
+        514.41
+      ],
+      "clippedOverflow": false
+    },
+    {
+      "slide": 3,
+      "widthPt": 960.0,
+      "heightPt": 540.0,
+      "aspectRatio": 1.7778,
+      "pngPath": "C:\\Users\\user\\Desktop\\work\\\uc218\uc775\uc2e4\ud589_202612\\zcash-zcg-grants-35k\\deck\\previews\\slide_3.png",
+      "pngPx": [
+        1800,
+        1013
+      ],
+      "textBboxBoundsPt": [
+        39.0,
+        29.98,
+        920.4,
+        514.41
+      ],
+      "clippedOverflow": false
+    },
+    {
+      "slide": 4,
+      "widthPt": 960.0,
+      "heightPt": 540.0,
+      "aspectRatio": 1.7778,
+      "pngPath": "C:\\Users\\user\\Desktop\\work\\\uc218\uc775\uc2e4\ud589_202612\\zcash-zcg-grants-35k\\deck\\previews\\slide_4.png",
+      "pngPx": [
+        1800,
+        1013
+      ],
+      "textBboxBoundsPt": [
+        39.0,
+        29.98,
+        921.0,
+        514.41
+      ],
+      "clippedOverflow": false
+    },
+    {
+      "slide": 5,
+      "widthPt": 960.0,
+      "heightPt": 540.0,
+      "aspectRatio": 1.7778,
+      "pngPath": "C:\\Users\\user\\Desktop\\work\\\uc218\uc775\uc2e4\ud589_202612\\zcash-zcg-grants-35k\\deck\\previews\\slide_5.png",
+      "pngPx": [
+        1800,
+        1013
+      ],
+      "textBboxBoundsPt": [
+        39.0,
+        29.98,
+        920.4,
+        520.41
+      ],
+      "clippedOverflow": false
+    },
+    {
+      "slide": 6,
+      "widthPt": 960.0,
+      "heightPt": 540.0,
+      "aspectRatio": 1.7778,
+      "pngPath": "C:\\Users\\user\\Desktop\\work\\\uc218\uc775\uc2e4\ud589_202612\\zcash-zcg-grants-35k\\deck\\previews\\slide_6.png",
+      "pngPx": [
+        1800,
+        1013
+      ],
+      "textBboxBoundsPt": [
+        39.0,
+        29.98,
+        920.39,
+        514.41
+      ],
+      "clippedOverflow": false
+    },
+    {
+      "slide": 7,
+      "widthPt": 960.0,
+      "heightPt": 540.0,
+      "aspectRatio": 1.7778,
+      "pngPath": "C:\\Users\\user\\Desktop\\work\\\uc218\uc775\uc2e4\ud589_202612\\zcash-zcg-grants-35k\\deck\\previews\\slide_7.png",
+      "pngPx": [
+        1800,
+        1013
+      ],
+      "textBboxBoundsPt": [
+        39.0,
+        29.98,
+        921.0,
+        514.41
+      ],
+      "clippedOverflow": false
+    },
+    {
+      "slide": 8,
+      "widthPt": 960.0,
+      "heightPt": 540.0,
+      "aspectRatio": 1.7778,
+      "pngPath": "C:\\Users\\user\\Desktop\\work\\\uc218\uc775\uc2e4\ud589_202612\\zcash-zcg-grants-35k\\deck\\previews\\slide_8.png",
+      "pngPx": [
+        1800,
+        1013
+      ],
+      "textBboxBoundsPt": [
+        39.0,
+        29.98,
+        920.4,
+        514.41
+      ],
+      "clippedOverflow": false
+    }
+  ]
+}

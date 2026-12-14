@@ -1,0 +1,53 @@
+{
+  "name": "@webinstudio/zecguard-402",
+  "version": "1.0.0",
+  "description": "Strict ZIP-321 Payment-URI Parser, ZIP-316 F4Jumble/Bech32m Verifier, Transparent-Downgrade Firewall, 10,000-Vector Differential Security Fuzzer & Shielded-Only x402 Autonomous Agent Payment SDK for Zcash",
+  "license": "MIT",
+  "author": "Juhan Lee <WebinStudio>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "zecguard-402": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "vitest run --maxWorkers=2",
+    "fuzz": "node ./dist/cli.js fuzz --vectors=10000 --out=./outputs/fuzz_10k_report.json",
+    "simulate-x402": "node ./dist/cli.js simulate-x402",
+    "benchmark": "node ./dist/cli.js benchmark --out=./outputs/benchmark_report.json"
+  },
+  "keywords": [
+    "zcash",
+    "zip-321",
+    "zip-316",
+    "orchard",
+    "unified-address",
+    "f4jumble",
+    "bech32m",
+    "x402",
+    "security",
+    "fuzzer",
+    "ai-agents",
+    "shielded"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
