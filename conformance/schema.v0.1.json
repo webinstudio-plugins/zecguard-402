@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/webinstudio-plugins/zecguard-402/blob/main/conformance/schema.v0.1.json",
+  "title": "ZecGuard-402 Dual-Expectation ZIP-321 / ZIP-316 / ZIP-302 Conformance Fixture Bundle",
+  "type": "object",
+  "required": ["schema_version", "suite", "generated_at", "reference_policy_profile", "counts", "vectors"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "0.1.0-preview" },
+    "suite": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date" },
+    "reference_policy_profile": {
+      "type": "object",
+      "required": [
+        "blockTransparentDowngrade",
+        "requireOrchardReceiver",
+        "forbidTransparentFallbackInUA",
+        "maxSinglePaymentZatoshis",
+        "maxTotalSpendZatoshis",
+        "minPaymentZatoshis",
+        "maxRecipients",
+        "enableInjectionFirewall"
+      ],
+      "properties": {
+        "blockTransparentDowngrade": { "type": "boolean" },
+        "requireOrchardReceiver": { "type": "boolean" },
+        "forbidTransparentFallbackInUA": { "type": "boolean" },
+        "maxSinglePaymentZatoshis": { "type": "string", "pattern": "^[0-9]+$" },
+        "maxTotalSpendZatoshis": { "type": "string", "pattern": "^[0-9]+$" },
+        "minPaymentZatoshis": { "type": "string", "pattern": "^[0-9]+$" },
+        "maxRecipients": { "type": "integer", "minimum": 1 },
+        "enableInjectionFirewall": { "type": "boolean" }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["total", "zip321_valid", "zip321_invalid", "policy_allowed", "policy_rejected_on_valid_zip321"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 1 },
+        "zip321_valid": { "type": "integer", "minimum": 0 },
+        "zip321_invalid": { "type": "integer", "minimum": 0 },
+        "policy_allowed": { "type": "integer", "minimum": 0 },
+        "policy_rejected_on_valid_zip321": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "vectors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "group", "description", "uri", "expected_zip321", "expected_policy"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^ZC-[0-9]{3,}$" },
+          "group": {
+            "type": "string",
+            "enum": [
+              "valid_control",
+              "zip321_spec_invalid",
+              "policy_downgrade_valid_zip321",
+              "policy_spend_cap_valid_zip321",
+              "policy_firewall_valid_zip321"
+            ]
+          },
+          "description": { "type": "string" },
+          "uri": { "type": "string" },
+          "expected_zip321": {
+            "description": "Layer 1: Pure ZIP-321 / ZIP-316 spec conformance surface (compare directly against librustzcash/zip321 or ZIP-302 memo tooling with zero policy interference).",
+            "type": "object",
+            "required": [
+              "valid",
+              "error_code",
+              "network",
+              "payment_count",
+              "total_zatoshis",
+              "memos_hex",
+              "zip302_memo_classes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "valid": { "type": "boolean" },
+              "error_code": { "type": ["string", "null"] },
+              "network": { "type": ["string", "null"], "enum": ["mainnet", "testnet", "regtest", null] },
+              "payment_count": { "type": ["integer", "null"], "minimum": 1 },
+              "total_zatoshis": { "type": ["string", "null"], "pattern": "^[0-9]+$" },
+              "memos_hex": {
+                "type": ["array", "null"],
+                "items": { "type": ["string", "null"], "pattern": "^[0-9a-f]*$" }
+              },
+              "zip302_memo_classes": {
+                "type": ["array", "null"],
+                "items": {
+                  "type": "string",
+                  "enum": ["none", "utf8_text", "empty_f6", "binary_ff", "reserved_future"]
+                }
+              }
+            }
+          },
+          "expected_policy": {
+            "description": "Layer 2: ZecGuard-402 shielded-only policy & agent injection firewall surface under reference_policy_profile.",
+            "type": "object",
+            "required": ["allowed", "verdict", "reason_codes"],
+            "additionalProperties": false,
+            "properties": {
+              "allowed": { "type": "boolean" },
+              "verdict": {
+                "type": "string",
+                "enum": [
+                  "ALLOW_SHIELDED",
+                  "BLOCK_ZIP321_INVALID",
+                  "BLOCK_TRANSPARENT_DOWNGRADE",
+                  "BLOCK_POOL_POLICY",
+                  "BLOCK_SPEND_CAP",
+                  "BLOCK_PROMPT_INJECTION",
+                  "BLOCK_RECIPIENT_POLICY"
+                ]
+              },
+              "reason_codes": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
